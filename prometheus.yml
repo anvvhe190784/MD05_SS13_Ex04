@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'ecommerce-api'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      # Resolved automatically via Docker Compose default bridge network DNS
+      - targets: ['ecommerce-api:8080']
